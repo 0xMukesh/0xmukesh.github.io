@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Generate feed.xml
-        run: python scripts/generate_feed.py
+      - name: Generate feeds
+        run: python scripts/generate_feeds.py
 
       - name: Stage site for Pages
         run: |

@@ -1,122 +1,11 @@
+/* page layout */
 body {
     max-width: 700px;
-    zoom: 110%;
     min-height: calc(100vh / 1.1);
+    zoom: 110%;
 }
 
-header {
-    margin-bottom: 2rem;
-}
-
-header h1 {
-    margin-bottom: 0.25rem;
-}
-
-nav.links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-}
-
-nav.links a {
-    text-decoration: none;
-    color: #a00000;
-}
-
-nav.links a::after {
-    content: "|";
-    color: #ccc;
-    margin: 0 0.55rem;
-}
-
-nav.links a:last-child::after {
-    content: "";
-    margin: 0;
-}
-
-section {
-    margin-top: 1.25rem;
-}
-
-section h2 {
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
-    margin-top: 0;
-}
-
-.list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.list li {
-    margin-bottom: 1.1rem;
-}
-
-li strong,
-.list li .date {
-    display: block;
-}
-
-.list li .date {
-    font-size: 0.8rem;
-    color: #888;
-    margin-bottom: 0.1rem;
-}
-
-.list li a {
-    font-weight: 600;
-}
-
-.tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    background: #f0f0f0;
-    border: 1px solid #ddd;
-    border-radius: 3px;
-    padding: 0.05rem 0.4rem;
-    margin-right: 0.25rem;
-    color: #555;
-}
-
-.badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    align-items: center;
-}
-
-.badges img {
-    width: 88px;
-    height: 31px;
-    image-rendering: pixelated;
-}
-
-.blog-nav {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-}
-
-table {
-    border-collapse: collapse;
-    width: 100%;
-}
-
-table th,
-table td {
-    border-top: 1px solid #ccc;
-    border-bottom: 1px solid #ccc;
-    padding: 0.4rem 0.6rem;
-    text-align: left;
-}
-
+/* latex.css dark theme overrides */
 .latex-dark nav.links a {
     color: #e06060;
 }
@@ -134,7 +23,147 @@ table td {
 }
 
 .latex-dark .tag {
-    background: #2a2a2a;
     border-color: #444;
+    background: #2a2a2a;
     color: #aaa;
+}
+
+/* header */
+header {
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    margin-bottom: 0.25rem;
+}
+
+/* navigation */
+nav.links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+nav.links a {
+    color: #a00000;
+    text-decoration: none;
+}
+
+nav.links a::after {
+    margin: 0 0.55rem;
+    color: #ccc;
+    content: "|";
+}
+
+nav.links a:last-child::after {
+    margin: 0;
+    content: "";
+}
+
+.blog-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+/* sections */
+section {
+    margin-top: 1.25rem;
+}
+
+section h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ccc;
+}
+
+/* lists */
+.list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list li {
+    margin-bottom: 1.1rem;
+}
+
+li strong,
+.list li .date {
+    display: block;
+}
+
+.list li .date {
+    margin-bottom: 0.1rem;
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.list li a {
+    font-weight: 600;
+}
+
+/* tags */
+.tag {
+    display: inline-block;
+    margin-right: 0.25rem;
+    padding: 0.05rem 0.4rem;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background: #f0f0f0;
+    color: #555;
+    font-size: 0.72rem;
+}
+
+/* badges */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.badges img {
+    width: 88px;
+    height: 31px;
+    image-rendering: pixelated;
+}
+
+/* micrblog */
+.microblog-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 120px;
+    padding: 18px 16px;
+    border: 1px solid #3a3a3a;
+    background: #242424;
+    color: #e6e6e6;
+}
+
+.microblog-card p:first-child {
+    margin-top: 0;
+}
+
+.microblog-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    padding: 0.4rem 0.6rem;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
 }

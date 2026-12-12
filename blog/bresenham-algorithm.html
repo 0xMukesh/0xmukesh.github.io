@@ -16,30 +16,24 @@
             async
             src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
         ></script>
-        <script src="../js/utils.js" defer></script>
+        <script src="../js/utils.js" type="module"></script>
     </head>
 
     <body>
-        <div
-            data-component="blog-header"
-            data-json="../public/data/blogs.json"
-        ></div>
-
         <p>
             Hey there! Since my last blog post on
             <a href="./lambda-calculus.html">lambda calculus</a>, I've been
             playing around with OCaml, and I recently started working on a
             <a href="https://www.lexaloffle.com/pico-8.php">PICO-8</a>-like
-            fantasy console<label
-                for="sn-1"
-                class="sidenote-toggle sidenote-number"
-            ></label>
-            <input type="checkbox" id="sn-1" class="sidenote-toggle" />
-            <span class="sidenote"
-                >Besides adding support for Lua as a scripting language, I'm
-                thinking of adding support for Common Lisp as well, because why
-                not? </span
-            >. While working on it, I came across some interesting algorithms,
+            fantasy console
+
+            <side-note
+                message="Besides adding support for Lua as a scripting language, I'm
+            thinking of adding support for Common Lisp as well, because why
+            not?"
+            />
+
+            While working on it, I came across some interesting algorithms,
             mainly related to computer graphics, and one of them is Bresenham's
             line algorithm.
         </p>

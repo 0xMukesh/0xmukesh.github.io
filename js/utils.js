@@ -1,34 +1,36 @@
+// additional helpers
 async function loadJSON(path) {
   const response = await fetch(path);
+
   if (!response.ok) {
-    throw new Error(`failed to fetch ${path}: ${response.ok}`);
+    throw new Error(`failed to fetch ${path}: ${response.status}`);
   }
 
   return response.json();
 }
 
-// used for scaffolding the header
-// usage: <header data-component="header"></header>
+function formatTags(tags) {
+  return (tags ?? []).map((tag) => `<span class="tag">#${tag}</span>`).join("");
+}
+
+// renderers
 function renderHeader(el) {
   el.innerHTML = `
     <h1>Mukesh</h1>
     <nav class="links">
-        <a href="/index.html">home</a>
-        <a href="/work.html">work</a>
-        <a href="/blog">blog</a>
-        <a href="/projects.html">projects</a>
-        <a href="/contact.html">contact</a>
-        <a href="/feed.xml">feed</a>
-    </nav>`;
+      <a href="/index.html">home</a>
+      <a href="/blog">blog</a>
+      <a href="/micro">μblog</a>
+      <a href="/work.html">work</a>
+      <a href="/projects.html">projects</a>
+      <a href="/contact.html">contact</a>
+      <a href="/feeds">feeds</a>
+    </nav>
+  `;
 }
 
-// used for rendering list of items from a json file
-// json file path is passed via `data-json` attribute
-// usage: <section data-component="list" data-json="..."></section>
 async function renderList(el) {
-  const jsonPath = el.dataset.json;
-
-  const data = await loadJSON(jsonPath);
+  const data = await loadJSON(el.dataset.json);
   const items = data
     .filter((item) => !item.draft)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -45,19 +47,60 @@ async function renderList(el) {
         .map((tag) => `<span class="tag">#${tag}</span>`)
         .join(" ");
 
-      return `<li>
-        ${date}
-        <a href="${item.url}">${item.title}</a> ${tags}${description}
-      </li>`;
+      return `
+        <li>
+          ${date}
+          <a href="${item.url}">${item.title}</a>
+          ${tags}${description}
+        </li>
+      `;
     })
     .join("");
 
   el.appendChild(ul);
 }
 
-// used for rendering 88x31 badges from a json file
-// json file path is passed via `data-json` attribute
-// usage: <div data-component="badges" data-json="..."></div>
+async function renderMicroList(el) {
+  console.log(window.location.search);
+
+  const data = await loadJSON(el.dataset.json);
+  const items = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  const div = document.createElement("div");
+  const parser = new DOMParser();
+
+  for (const item of items) {
+    if (!item.url) {
+      throw new Error("missing microblog link");
+    }
+
+    const response = await fetch(item.url);
+    const page = await response.text();
+    const doc = parser.parseFromString(page, "text/html");
+
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.className = "microblog-link";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "microblog-card";
+    wrapper.innerHTML = doc.body.innerHTML;
+
+    const footer = document.createElement("p");
+    const tags = (item.tags ?? [])
+      .map((tag) => `<br/><span class="tag">#${tag}</span>`)
+      .join("");
+
+    footer.innerHTML = `<hr>Published on: ${item.date}${tags}`;
+
+    wrapper.appendChild(footer);
+    link.appendChild(wrapper);
+    div.appendChild(link);
+  }
+
+  el.appendChild(div);
+}
+
 async function renderBadges(el) {
   const items = await loadJSON(el.dataset.json);
 
@@ -65,7 +108,7 @@ async function renderBadges(el) {
   div.className = "badges";
   div.innerHTML = items
     .map((item) => {
-      const img = `<img src="${item.src}" alt="${item.name} badge" />`;
+      const img = `<img src="${item.src}" alt="${item.name} badge">`;
       return item.href ? `<a href="${item.href}">${img}</a>` : img;
     })
     .join("");
@@ -73,45 +116,17 @@ async function renderBadges(el) {
   el.appendChild(div);
 }
 
-// used to render blog header
-// usage: <div data-component="blog-header" data-json="..."></div>
-async function renderBlogHeader(el) {
-  const jsonPath = el.dataset.json;
-  const slug = window.location.pathname.split("/").pop();
-  const data = await loadJSON(jsonPath);
-
-  const post = data.find((p) => p.url.endsWith(slug));
-  if (!post) {
-    return;
-  }
-
-  const tags = (post.tags ?? [])
-    .map((tag) => `<span class="tag">#${tag}</span>`)
-    .join("");
-
-  el.innerHTML = `
-    <nav class="blog-nav">
-      <a href="/blog">← Go back</a>
-      <a href="/index.html">Home</a>
-    </nav>
-    <div class="blog-header">
-      <h1>${post.title}</h1>
-      <p class="blog-meta">${post.date}</p>
-      ${tags}
-    </div>`;
-}
-
 const components = {
   header: renderHeader,
-  list: renderList,
   badges: renderBadges,
-  "blog-header": renderBlogHeader,
+  list: renderList,
+  "micro-list": renderMicroList,
 };
 
-// finds all elements with `data-component` attribute and then processes them
 function renderComponents() {
   document.querySelectorAll("[data-component]").forEach((el) => {
     const render = components[el.dataset.component];
+
     if (!render) {
       throw new Error(`unknown component: ${el.dataset.component}`);
     }
@@ -122,8 +137,89 @@ function renderComponents() {
   });
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", renderComponents);
-} else {
+// header helpers
+async function prependBlogHeader(slug) {
+  const data = await loadJSON("../public/data/blogs.json");
+  const item = data.find((entry) => entry.url.endsWith(slug));
+
+  if (!item) {
+    return;
+  }
+
+  const header = document.createElement("header");
+  header.innerHTML = `
+    <nav class="blog-nav">
+      <a href="/blog">← Go back</a>
+      <a href="/index.html">Home</a>
+    </nav>
+    <div class="blog-header">
+      <h1>${item.title}</h1>
+      <p class="blog-meta">${item.date}</p>
+      ${formatTags(item.tags)}
+    </div>
+  `;
+
+  document.body.prepend(header);
+}
+
+async function prependMicroHeader(slug) {
+  const data = await loadJSON("../public/data/micros.json");
+  const item = data.find((entry) => entry.url.endsWith(slug));
+
+  if (!item) {
+    return;
+  }
+
+  const header = document.createElement("header");
+  header.innerHTML = `
+    <nav class="blog-nav">
+      <a href="/micro">← All μblogs</a>
+    </nav>
+    <div class="blog-header">
+      <h1>${item.date}</h1>
+      ${formatTags(item.tags)}
+    </div>
+  `;
+
+  document.body.prepend(header);
+}
+
+// custom elements
+class Sidenote extends HTMLElement {
+  connectedCallback() {
+    const message = this.getAttribute("message");
+
+    if (!message) {
+      throw new Error("missing `message` attribute");
+    }
+
+    this.innerHTML = `
+      <label for="sn-${null}" class="sidenote-toggle sidenote-number"></label>
+      <input type="checkbox" id="sn-${null}" class="sidenote-toggle">
+      <span class="sidenote">${message}</span>
+    `;
+  }
+}
+
+// core
+async function initializePage() {
   renderComponents();
+
+  const pathname = window.location.pathname;
+  const blogParts = pathname.split("/blog/");
+  const microParts = pathname.split("/micro/");
+
+  if (blogParts.length === 2 && blogParts[1] !== "") {
+    await prependBlogHeader(blogParts[1]);
+  }
+
+  if (microParts.length === 2 && microParts[1] !== "") {
+    await prependMicroHeader(microParts[1]);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializePage);
+} else {
+  initializePage();
 }

@@ -16,15 +16,10 @@
             async
             src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
         ></script>
-        <script src="../js/utils.js" defer></script>
+        <script src="../js/utils.js" type="module"></script>
     </head>
 
     <body>
-        <div
-            data-component="blog-header"
-            data-json="../public/data/blogs.json"
-        ></div>
-
         <p>
             Hey there! It's been a while since I've written a technical blog
             post. Last month, I came across
@@ -57,12 +52,11 @@
 
         <p>
             I took some time out last weekend to <i>try out</i>
-            <label for="sn-1" class="sidenote-toggle sidenote-number"></label>
-            <input type="checkbox" id="sn-1" class="sidenote-toggle" />
-            <span class="sidenote"
-                >Not really sure if I can call building an untyped lambda
-                calculus interpreter as "trying" out FP</span
-            >
+
+            <side-note
+                message="Not really sure if I can call building an untyped lambda
+            calculus interpreter as <i>trying</i> out FP"
+            />
 
             functional programming, but with the lowest number of abstractions.
             So I decided to build a small untyped lambda calculus interpreter in
@@ -101,12 +95,11 @@
             In the case of lambda calculus, all you have are functions. Yep,
             just using functions and function calls, it is possible to build a
             universal machine.
-            <label for="sn-2" class="sidenote-toggle sidenote-number"></label>
-            <input type="checkbox" id="sn-2" class="sidenote-toggle" />
-            <span class="sidenote"
-                ><s>Attention</s> Functions are all you need! Specifically
-                higher-order functions</span
-            >
+
+            <side-note
+                message="<s>Attention</s> Functions are all you need! Specifically
+            higher-order functions"
+            />
         </p>
 
         <h2>Syntactic verse of lambda calculus</h2>
