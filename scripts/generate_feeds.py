@@ -45,13 +45,6 @@ def generate_feed(kind, items):
     ET.ElementTree(rss).write(f"./feeds/{kind}.xml", encoding="utf-8")
 
 
-def format_date(date_str):
-    return format_datetime(
-        datetime.datetime.strptime(date_str, "%B %d, %Y").replace(tzinfo=datetime.UTC),
-        usegmt=True,
-    )
-
-
 def extract_content(path):
     parser = BodyParser()
     with open("." + path, encoding="utf-8") as html:
@@ -71,7 +64,12 @@ def generate_blog_items():
         ET.SubElement(item, "title").text = blog["title"]
         ET.SubElement(item, "description").text = blog["feed_description"]
         ET.SubElement(item, "link").text = f"{site}{blog['url']}"
-        ET.SubElement(item, "pubDate").text = format_date(blog["date"])
+        ET.SubElement(item, "pubDate").text = format_datetime(
+            datetime.datetime.strptime(blog["date"], "%B %d, %Y").replace(
+                tzinfo=datetime.UTC
+            ),
+            usegmt=True,
+        )
         items.append(item)
 
     return items
@@ -88,7 +86,14 @@ def generate_micro_items():
         ET.SubElement(item, "title").text = micro["date"]
         ET.SubElement(item, "description").text = extract_content(micro["url"])
         ET.SubElement(item, "link").text = f"{site}{micro['url']}"
-        ET.SubElement(item, "pubDate").text = format_date(micro["date"])
+        ET.SubElement(item, "pubDate").text = format_datetime(
+            datetime.datetime.strptime(
+                micro["date"],
+                "%B %d, %Y @ %H:%M",
+            ).replace(tzinfo=datetime.UTC),
+            usegmt=True,
+        )
+
         items.append(item)
 
     return items

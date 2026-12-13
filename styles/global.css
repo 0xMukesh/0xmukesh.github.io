@@ -143,6 +143,7 @@ li strong,
     border: 1px solid #3a3a3a;
     background: #242424;
     color: #e6e6e6;
+    margin-bottom: 1rem;
 }
 
 .microblog-card p:first-child {

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="latex-dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>2026-12-13 @ 16:30 | Mukesh</title>
+
+        <link rel="stylesheet" href="https://latex.vercel.app/style.css" />
+        <link rel="stylesheet" href="../styles/global.css" />
+        <script src="../js/utils.js" type="module"></script>
+    </head>
+    <body>
+        <p>
+            I faced a bit of a weird issue today. On my daily work laptop, on
+            which I use Arch, the WiFi was constantly disconnecting and
+            reconnecting. The connection was very unstable.
+        </p>
+
+        <p>
+            I initially thought it was some issue with the router because I had
+            not faced such an issue earlier. I tried reproducing this behavior
+            on other devices but wasn't able to do so. I also tried checking
+            whether the issue was something specific to my laptop and router by
+            connecting to my mobile hotspot from my laptop, and the issue was
+            still present.
+        </p>
+
+        <p>
+            I then ended but asking Claude regarding this and I came across this
+            blog post through it:
+            <a href="https://www.ikrish.dev/blogs/wifi-issues-on-arch"
+                >Solving the Wi-Fi Disconnect Loop on Arch Linux</a
+            >
+            by <a href="https://www.ikrish.dev">Krish</a>.
+        </p>
+
+        <p>
+            Apparentely Realtek WiFi card on my laptop somehow had WiFi
+            power-saving mode turned on, which allows the card to switch off for
+            short moments when there is little to no traffic. It then wakes up
+            at regular intervals and processes the waiting packets, and then
+            dozes off again. I’m not sure how that specific mode got turned on.
+        </p>
+
+        <p>
+            To resolve the issue, I had to add the following options to the
+            <code>/etc/modprobe/rtw89.conf</code> file and then reboot the
+            system:
+        </p>
+
+        <pre><code>options rtw89_core disable_ps_mode=y
+options rtw89_pci disable_aspm_l1=y disable_aspm_l1ss=y</code></pre>
+    </body>
+</html>
