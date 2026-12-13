@@ -64,7 +64,11 @@ async function renderMicroList(el) {
   console.log(window.location.search);
 
   const data = await loadJSON(el.dataset.json);
-  const items = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+  const items = data.sort(
+    (a, b) =>
+      new Date(b.date.replace(" @ ", " ")) -
+      new Date(a.date.replace(" @ ", " ")),
+  );
 
   const div = document.createElement("div");
   const parser = new DOMParser();
