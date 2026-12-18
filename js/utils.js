@@ -61,8 +61,6 @@ async function renderList(el) {
 }
 
 async function renderMicroList(el) {
-  console.log(window.location.search);
-
   const data = await loadJSON(el.dataset.json);
   const items = data.sort(
     (a, b) =>
