@@ -90,10 +90,10 @@ async function renderMicroList(el) {
 
     const footer = document.createElement("p");
     const tags = (item.tags ?? [])
-      .map((tag) => `<br/><span class="tag">#${tag}</span>`)
+      .map((tag) => `<span class="tag">#${tag}</span>`)
       .join("");
 
-    footer.innerHTML = `<hr>Published on: ${item.date}${tags}`;
+    footer.innerHTML = `<hr>Published on: ${item.date}<br/>${tags}`;
 
     wrapper.appendChild(footer);
     link.appendChild(wrapper);

@@ -7,16 +7,21 @@
   {
     "url": "/micro/2026-12-13_1630.html",
     "date": "December 13, 2026 @ 16:30",
-    "tags": ["linux"]
+    "tags": ["linux", "tech"]
   },
   {
     "url": "/micro/2026-12-19_0030.html",
     "date": "December 19, 2026 @ 00:30",
-    "tags": ["misc"]
+    "tags": ["tech"]
   },
   {
     "url": "/micro/2026-12-19_0100.html",
     "date": "December 19, 2026 @ 01:00",
-    "tags": ["misc"]
+    "tags": ["youtube"]
+  },
+  {
+    "url": "/micro/2026-12-24_1830.html",
+    "date": "December 24, 2026 @ 18:30",
+    "tags": ["music"]
   }
 ]
